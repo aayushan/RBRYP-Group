@@ -166,6 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const fields = {};
       new FormData(form).forEach((value, key) => { fields[key] = value; });
 
+      if (fields.website_url) return; // honeypot: only bots fill the hidden field
+
       btn.textContent = 'Sending…';
       btn.disabled = true;
 
